@@ -22,6 +22,10 @@ var spawnVector = Vector2(400,300)
 
 var offsetDir := 5
 
+var x_speed :float = 0
+var y_speed :float = 0
+
+var sprite_scale :Vector2
 func _on_hazard_hurt_box_body_shape_entered(body_rid: RID, body: Node2D, body_shape_index: int, local_shape_index: int) -> void:
 	if body is TileMapLayer:
 		var tile_coords: Vector2i = body.get_coords_for_body_rid(body_rid)
@@ -38,41 +42,28 @@ func reset() -> void:
 	velocity = Vector2.ZERO
 
 func _on_ready() -> void:
+	var sprite_scale = $AnimatedSprite2D.scale
 	reset()
 
 func _physics_process(delta: float) -> void:
 	
+	y_speed+=air_gravity*delta
+	#finds slopes direction
 	if is_on_floor():
+		y_speed=0
 		var floor_normal := get_floor_normal()
 		var slope_dir := Vector2(floor_normal.y, -floor_normal.x)
 		$".".rotation = -slope_dir.y - deg_to_rad(offsetDir)
 		if slope_dir.x * Variables.direction < 0:
 			slope_dir = -slope_dir
-
-		var speed := velocity.length()
+	x_speed =(Variables.crankLevel*0.5+2)*100
 		
-		#var slope_gravity := Vector2(0, air_gravity).dot(slope_dir)
-		#if slope_gravity < 0:
-		#	speed += slope_gravity / * uphill_gravity_scale * delta
-		#else:
-		#	speed += slope_gravity / * downhill_gravity_scale * delta
+	
 
-		if speed < max_engine_speed:
-			speed = move_toward(speed, max_engine_speed, engine_accel * delta * Variables.crankLevel)
-		else:
-			speed = move_toward(speed, 0.0, rolling_drag * 100.0 * delta)
-
-		velocity = slope_dir * max(speed, 0.0)
-		last_slope_velocity = velocity
-		was_on_floor = true
-	else:
-		$".".rotation -= $".".rotation * delta
-		if was_on_floor:
-			velocity = last_slope_velocity
-			if velocity.y < -50.0:
-				velocity.y *= launch_boost
-			was_on_floor = false
-		
-		velocity.y += air_gravity * delta
+	$".".rotation -= $".".rotation * delta
+	velocity = Vector2(x_speed,y_speed)
+	
+	
+	$AnimatedSprite2D.scale = Vector2(1-min(abs(y_speed*0.001),0.4),1+min(abs(y_speed*0.001),0.4))
 
 	move_and_slide()
