@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://cqme0xxpka515"]
+
+[ext_resource type="PackedScene" uid="uid://33vxjtjma4cf" path="res://hazard.tscn" id="1_2ckkk"]
+[ext_resource type="Texture2D" uid="uid://v36jfy4ylpsh" path="res://Textures/Hazard/SmallSpike.png" id="2_lyptp"]
+
+[node name="SmallSpikeHazard" unique_id=502193791 instance=ExtResource("1_2ckkk")]
+collision_layer = 4
+
+[node name="Sprite2D" type="Sprite2D" parent="." index="0" unique_id=1593985905]
+texture = ExtResource("2_lyptp")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." index="1" unique_id=904224485]
+polygon = PackedVector2Array(-16, 16, 0, -1, 16, 16)

@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://dflui2r3whyl6"]
+
+[ext_resource type="Script" uid="uid://bj257md2cpinf" path="res://title.gd" id="1_kpexm"]
+[ext_resource type="Texture2D" uid="uid://365o5x5hcstl" path="res://Textures/HUD/background.png" id="2_3xoar"]
+[ext_resource type="Script" uid="uid://6hcronxhcgr5" path="res://start_game.gd" id="3_mom7w"]
+
+[node name="Title" type="Control" unique_id=1009859131]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_kpexm")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=379901115]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_3xoar")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1373300823]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 100
+theme_override_constants/margin_top = 50
+theme_override_constants/margin_right = 100
+theme_override_constants/margin_bottom = 150
+
+[node name="Container" type="Control" parent="MarginContainer" unique_id=1573364720]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="MarginContainer/Container" unique_id=1269149061]
+custom_minimum_size = Vector2(200, 100)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -100.0
+offset_top = -31.0
+offset_right = 100.0
+grow_horizontal = 2
+grow_vertical = 0
+offset_transform_visual_only = false
+theme_override_font_sizes/font_size = 60
+text = "Start"
+script = ExtResource("3_mom7w")
+
+[connection signal="pressed" from="MarginContainer/Container/Button" to="MarginContainer/Container/Button" method="_on_pressed"]
