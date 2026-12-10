@@ -1,40 +1,20 @@
 [gd_scene format=4 uid="uid://cism5kg1ry5q8"]
 
 [ext_resource type="Script" uid="uid://chi7wqvlsl56n" path="res://world.gd" id="1_215e1"]
-[ext_resource type="Script" uid="uid://b4vw3dpn0vnxb" path="res://player.gd" id="2_7sc4i"]
-[ext_resource type="Texture2D" uid="uid://1jaiydcbxfkr" path="res://Textures/Player/Globby/BobbyF1.png" id="3_80cx4"]
-[ext_resource type="Texture2D" uid="uid://chm44g3rurw0e" path="res://Textures/Player/Globby/BobbyF2.png" id="4_e8heu"]
+[ext_resource type="PackedScene" uid="uid://bdk7t1bbg86jk" path="res://player.tscn" id="2_hve3p"]
+[ext_resource type="Texture2D" uid="uid://dnev515vw2tsi" path="res://Textures/Tiles/spritesheets/conveyor.png" id="4_lc2xo"]
+[ext_resource type="Texture2D" uid="uid://2gwtjl4co6j3" path="res://Textures/Tiles/spritesheets/piston.png" id="5_7sc4i"]
 [ext_resource type="Texture2D" uid="uid://dgqxtcy8c3v6n" path="res://Textures/Tiles/Floor/floortile.png" id="5_rvswv"]
+[ext_resource type="PackedScene" uid="uid://chnofulvkav85" path="res://spike_hazard.tscn" id="7_iotsf"]
 [ext_resource type="Texture2D" uid="uid://bneerw7368dud" path="res://Textures/Tiles/Floor/diagonalfloortile.png" id="8_hb5m1"]
+[ext_resource type="PackedScene" uid="uid://cqme0xxpka515" path="res://small_spike_hazard.tscn" id="8_lc2xo"]
 [ext_resource type="Texture2D" uid="uid://c1el3evxt43ab" path="res://Textures/Tiles/Floor/flatdiagonalfloortile1.png" id="9_x5p1p"]
 [ext_resource type="Texture2D" uid="uid://cwfn2mkfcwh8o" path="res://Textures/Tiles/Floor/flatdiagonalfloortile2.png" id="10_qhcbd"]
+[ext_resource type="Script" uid="uid://bakvgl55xcqkq" path="res://animate_tile.gd" id="11_80cx4"]
 [ext_resource type="PackedScene" uid="uid://33vxjtjma4cf" path="res://hazard.tscn" id="11_f1jbl"]
 [ext_resource type="Texture2D" uid="uid://cvcuh6fft26y2" path="res://Textures/Crank/crank.png" id="12_vaj68"]
 [ext_resource type="Script" uid="uid://dlk66p66dgv0n" path="res://crank.gd" id="13_i2p71"]
-[ext_resource type="Texture2D" uid="uid://1ot4xia6ncd7" path="res://Textures/HUD/redScreenIndicator.png" id="14_xa8c5"]
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_j08m5"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("3_80cx4")
-}, {
-"duration": 1.0,
-"texture": ExtResource("4_e8heu")
-}],
-"loop": 1,
-"name": &"default",
-"speed": 5.0
-}]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_j08m5"]
-size = Vector2(77.333336, 89.333336)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_lm51o"]
-size = Vector2(77.5, 89.5)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_xvdx6"]
-size = Vector2(46.666668, 62.666668)
+[ext_resource type="Texture2D" uid="uid://bxipal1fisg4c" path="res://Textures/HUD/redCrankIndicator.png" id="13_lc2xo"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_tda05"]
 texture = ExtResource("5_rvswv")
@@ -44,6 +24,109 @@ texture_region_size = Vector2i(32, 32)
 1:0/0 = 0
 0:1/0 = 0
 1:1/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_215e1"]
+texture = ExtResource("4_lc2xo")
+texture_region_size = Vector2i(32, 32)
+0:0/animation_columns = 4
+0:0/animation_speed = 50.0
+0:0/animation_frame_0/duration = 1.0
+0:0/animation_frame_1/duration = 1.0
+0:0/animation_frame_2/duration = 1.0
+0:0/animation_frame_3/duration = 1.0
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, 8, 16, 8, 16, 16, -16, 16)
+0:0/0/custom_data_1 = 500.0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_e8heu"]
+texture = ExtResource("5_7sc4i")
+texture_region_size = Vector2i(32, 64)
+0:0/animation_speed = 100.0
+0:0/0 = 0
+0:0/0/texture_origin = Vector2i(0, 16)
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+0:0/0/custom_data_2 = true
+0:0/0/custom_data_3 = 100.0
+1:0/0 = 0
+1:0/0/texture_origin = Vector2i(0, 16)
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -18, 16, -18, 16, 16, -16, 16)
+1:0/0/custom_data_2 = true
+1:0/0/custom_data_3 = 100.0
+3:0/0 = 0
+3:0/0/texture_origin = Vector2i(0, 16)
+3:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -22, 16, -22, 16, 16, -16, 16)
+3:0/0/custom_data_2 = true
+3:0/0/custom_data_3 = 100.0
+2:0/0 = 0
+2:0/0/texture_origin = Vector2i(0, 16)
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -20, 16, -20, 16, 16, -16, 16)
+2:0/0/custom_data_2 = true
+2:0/0/custom_data_3 = 100.0
+4:0/0 = 0
+4:0/0/texture_origin = Vector2i(0, 16)
+4:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -24, 16, -24, 16, 16, -16, 16)
+4:0/0/custom_data_2 = true
+4:0/0/custom_data_3 = 100.0
+5:0/0 = 0
+5:0/0/texture_origin = Vector2i(0, 16)
+5:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -26, 16, -26, 16, 16, -16, 16)
+5:0/0/custom_data_2 = true
+5:0/0/custom_data_3 = 100.0
+6:0/0 = 0
+6:0/0/texture_origin = Vector2i(0, 16)
+6:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -28, 16, -28, 16, 16, -16, 16)
+6:0/0/custom_data_2 = true
+6:0/0/custom_data_3 = 100.0
+7:0/0 = 0
+7:0/0/texture_origin = Vector2i(0, 16)
+7:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -30, 16, -30, 16, 16, -16, 16)
+7:0/0/custom_data_2 = true
+7:0/0/custom_data_3 = 100.0
+8:0/0 = 0
+8:0/0/texture_origin = Vector2i(0, 16)
+8:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -32, 16, -32, 16, 16, -16, 16)
+8:0/0/custom_data_2 = true
+8:0/0/custom_data_3 = 100.0
+9:0/0 = 0
+9:0/0/texture_origin = Vector2i(0, 16)
+9:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -34, 16, -34, 16, 16, -16, 16)
+9:0/0/custom_data_2 = true
+9:0/0/custom_data_3 = 100.0
+10:0/0 = 0
+10:0/0/texture_origin = Vector2i(0, 16)
+10:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -36, 16, -36, 16, 16, -16, 16)
+10:0/0/custom_data_2 = true
+10:0/0/custom_data_3 = 100.0
+11:0/0 = 0
+11:0/0/texture_origin = Vector2i(0, 16)
+11:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -38, 16, -38, 16, 16, -16, 16)
+11:0/0/custom_data_2 = true
+11:0/0/custom_data_3 = 100.0
+12:0/0 = 0
+12:0/0/texture_origin = Vector2i(0, 16)
+12:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -40, 16, -40, 16, 16, -16, 16)
+12:0/0/custom_data_2 = true
+12:0/0/custom_data_3 = 100.0
+13:0/0 = 0
+13:0/0/texture_origin = Vector2i(0, 16)
+13:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -42, 16, -42, 16, 16, -16, 16)
+13:0/0/custom_data_2 = true
+13:0/0/custom_data_3 = 100.0
+14:0/0 = 0
+14:0/0/texture_origin = Vector2i(0, 16)
+14:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -44, 16, -44, 16, 16, -16, 16)
+14:0/0/custom_data_2 = true
+14:0/0/custom_data_3 = 100.0
+15:0/0 = 0
+15:0/0/texture_origin = Vector2i(0, 16)
+15:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -46, 16, -46, 16, 16, -16, 16)
+15:0/0/custom_data_2 = true
+15:0/0/custom_data_3 = 100.0
+16:0/0 = 0
+16:0/0/texture_origin = Vector2i(0, 16)
+16:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -48, 16, -48, 16, 16, -16, 16)
+16:0/0/custom_data_2 = true
+16:0/0/custom_data_3 = 100.0
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_436f3"]
 texture = ExtResource("8_hb5m1")
@@ -63,60 +146,44 @@ texture_region_size = Vector2i(32, 32)
 0:0/0 = 0
 0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, 0, 16, -16, 16, 16, -16, 16)
 
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_iotsf"]
+scenes/1/scene = ExtResource("7_iotsf")
+scenes/2/scene = ExtResource("8_lc2xo")
+
 [sub_resource type="TileSet" id="TileSet_j08m5"]
 tile_size = Vector2i(32, 32)
 physics_layer_0/collision_layer = 1
 physics_layer_0/collision_mask = 0
 custom_data_layer_0/name = "is_dangerous"
 custom_data_layer_0/type = 1
+custom_data_layer_1/name = "conveyor_speed"
+custom_data_layer_1/type = 3
+custom_data_layer_2/name = "is_piston"
+custom_data_layer_2/type = 1
+custom_data_layer_3/name = "piston_speed"
+custom_data_layer_3/type = 3
 sources/0 = SubResource("TileSetAtlasSource_tda05")
 sources/3 = SubResource("TileSetAtlasSource_436f3")
 sources/4 = SubResource("TileSetAtlasSource_bcos8")
 sources/5 = SubResource("TileSetAtlasSource_cmsyx")
+sources/9 = SubResource("TileSetScenesCollectionSource_iotsf")
+sources/11 = SubResource("TileSetAtlasSource_215e1")
+sources/12 = SubResource("TileSetAtlasSource_e8heu")
 
 [node name="Game" type="Node" unique_id=2060062462]
 
 [node name="World" type="Node2D" parent="." unique_id=1398715567]
 script = ExtResource("1_215e1")
 
-[node name="Player" type="CharacterBody2D" parent="World" unique_id=128495831]
+[node name="Player" parent="World" unique_id=1484143557 instance=ExtResource("2_hve3p")]
 position = Vector2(400, 400)
-scale = Vector2(1.5, 1.5)
-collision_layer = 2
-floor_stop_on_slope = false
-floor_block_on_wall = false
-floor_max_angle = 1.134464
-floor_snap_length = 0.0
-script = ExtResource("2_7sc4i")
-
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="World/Player" unique_id=1728753855]
-sprite_frames = SubResource("SpriteFrames_j08m5")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Player" unique_id=879981225]
-position = Vector2(1.2715658e-06, -4.6666694)
-shape = SubResource("RectangleShape2D_j08m5")
-
-[node name="TileHurtBox" type="Area2D" parent="World/Player" unique_id=1619109622]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Player/TileHurtBox" unique_id=150174107]
-position = Vector2(-0.08333461, -4.75)
-shape = SubResource("RectangleShape2D_lm51o")
-
-[node name="HazardHurtBox" type="Area2D" parent="World/Player" unique_id=1137877577]
-collision_layer = 0
-collision_mask = 5
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Player/HazardHurtBox" unique_id=1429570427]
-shape = SubResource("RectangleShape2D_xvdx6")
-
-[node name="Camera2D" type="Camera2D" parent="World/Player" unique_id=2079963165]
-zoom = Vector2(0.5, 0.5)
 
 [node name="TileMapLayer" type="TileMapLayer" parent="World" unique_id=1001916813]
 scale = Vector2(3, 3)
-tile_map_data = PackedByteArray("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")
+tile_map_data = PackedByteArray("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AAA9AP3/AAAAAAAAAAA+AP3/AAAAAAAAAAA/AP3/AAAAAAAAAABAAP3/AAAAAAAAAABBAP3/AAAAAAAAAABCAP3/AAAAAAAAAABDAP3/AAAAAAAAAABEAP3/AAAAAAAAAABFAP3/AAAAAAAAAABGAP3/AAAAAAAAAABHAP3/AAAAAAAAAABIAP3/AAAAAAAAAABJAP3/AAAAAAAAAABKAP3/AAAAAAAAAABLAP3/AAAAAAAAAABMAP3/AAAAAAAAAAA+AAMAAAAAAAAAAAA/AAMAAAAAAAAAAABAAAMAAAAAAAAAAABBAAMAAAAAAAAAAABCAAMAAAAAAAAAAABDAAMAAAAAAAAAAABEAAMAAAAAAAAAAABFAAMAAAAAAAAAAABGAAMAAAAAAAAAAABHAAMAAAAAAAAAAABIAAMAAAAAAAAAAABJAAMAAAAAAAAAAABKAAMAAAAAAAAAAABLAAMAAAAAAAAAAABMAAMAAAAAAAAAAABNAAMAAAAAAAAAAABOAAMAAAAAAAAAAABPAAMAAAAAAAAAAABQAAMAAAAAAAAAAAAwAAcACQAAAAAAAQAxAAcACQAAAAAAAQA5APz/CQAAAAAAAQA6APz/CQAAAAAAAQA7APz/CQAAAAAAAQA8APz/CQAAAAAAAQA7AP3/AAAAAAAAAAA6AAcACQAAAAAAAQA5AAcACQAAAAAAAQAyAAcACQAAAAAAAQAzAAcACQAAAAAAAQA0AAcACQAAAAAAAQA=")
 tile_set = SubResource("TileSet_j08m5")
 physics_quadrant_size = 1
+script = ExtResource("11_80cx4")
 
 [node name="Hazard" parent="World" unique_id=502193791 instance=ExtResource("11_f1jbl")]
 collision_layer = 4
@@ -147,15 +214,30 @@ theme_override_constants/margin_bottom = 30
 layout_mode = 2
 alignment = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="UI/Game/MarginContainer/VBoxContainer" unique_id=470225372]
+[node name="Label" type="Label" parent="UI/Game/MarginContainer/VBoxContainer" unique_id=1115981535]
+layout_mode = 2
+size_flags_vertical = 2
+theme_override_font_sizes/font_size = 100
+text = "30"
+horizontal_alignment = 1
+
+[node name="CrankLabelMarginContainer" type="MarginContainer" parent="UI/Game/MarginContainer/VBoxContainer" unique_id=566250705]
 layout_mode = 2
 
-[node name="Control" type="Control" parent="UI/Game/MarginContainer/VBoxContainer/HBoxContainer" unique_id=564392435]
+[node name="Label" type="Label" parent="UI/Game/MarginContainer/VBoxContainer/CrankLabelMarginContainer" unique_id=1702275810]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_visual_only = false
+theme_override_font_sizes/font_size = 45
+text = "1"
+horizontal_alignment = 1
+
+[node name="Control" type="Control" parent="UI/Game/MarginContainer/VBoxContainer" unique_id=564392435]
 custom_minimum_size = Vector2(155, 155)
 layout_mode = 2
 offset_transform_enabled = true
 
-[node name="Crank" type="TextureRect" parent="UI/Game/MarginContainer/VBoxContainer/HBoxContainer/Control" unique_id=1161802436]
+[node name="Crank" type="TextureRect" parent="UI/Game/MarginContainer/VBoxContainer/Control" unique_id=1161802436]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
@@ -171,30 +253,41 @@ texture = ExtResource("12_vaj68")
 stretch_mode = 5
 script = ExtResource("13_i2p71")
 
-[node name="MarginContainer2" type="MarginContainer" parent="UI/Game/MarginContainer/VBoxContainer/HBoxContainer" unique_id=566250705]
-layout_mode = 2
-theme_override_constants/margin_left = 30
-
-[node name="Label" type="Label" parent="UI/Game/MarginContainer/VBoxContainer/HBoxContainer/MarginContainer2" unique_id=1702275810]
-layout_mode = 2
-size_flags_horizontal = 0
-offset_transform_enabled = true
-offset_transform_visual_only = false
-theme_override_font_sizes/font_size = 45
-text = "1"
-
-[node name="RedScreenIndicator" type="TextureRect" parent="UI/Game" unique_id=646925570]
+[node name="RedIndicator" type="TextureRect" parent="UI/Game/MarginContainer/VBoxContainer/Control/Crank" unique_id=1435736622]
 visible = false
-top_level = true
+z_index = -1
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = -77.5
+offset_top = -77.5
+offset_right = -77.5
+offset_bottom = -77.5
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("14_xa8c5")
+scale = Vector2(2, 2)
+texture = ExtResource("13_lc2xo")
+stretch_mode = 4
 
-[connection signal="ready" from="World/Player" to="World/Player" method="_on_ready"]
-[connection signal="body_shape_entered" from="World/Player/HazardHurtBox" to="World/Player" method="_on_hazard_hurt_box_body_shape_entered"]
-[connection signal="mouse_entered" from="UI/Game/MarginContainer/VBoxContainer/HBoxContainer/Control/Crank" to="UI/Game/MarginContainer/VBoxContainer/HBoxContainer/Control/Crank" method="_on_mouse_entered"]
-[connection signal="mouse_exited" from="UI/Game/MarginContainer/VBoxContainer/HBoxContainer/Control/Crank" to="UI/Game/MarginContainer/VBoxContainer/HBoxContainer/Control/Crank" method="_on_mouse_exited"]
+[node name="MarginContainer" type="MarginContainer" parent="UI/Game/MarginContainer/VBoxContainer" unique_id=922107561]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="ProgressBar" type="ProgressBar" parent="UI/Game/MarginContainer/VBoxContainer/MarginContainer" unique_id=1515434188]
+custom_minimum_size = Vector2(250, 40)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+max_value = 5.0
+show_percentage = false
+
+[node name="Timer11Crank" type="Timer" parent="." unique_id=1500199070]
+wait_time = 30.0
+
+[connection signal="mouse_entered" from="UI/Game/MarginContainer/VBoxContainer/Control/Crank" to="UI/Game/MarginContainer/VBoxContainer/Control/Crank" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="UI/Game/MarginContainer/VBoxContainer/Control/Crank" to="UI/Game/MarginContainer/VBoxContainer/Control/Crank" method="_on_mouse_exited"]
+[connection signal="timeout" from="Timer11Crank" to="World/Player" method="_on_timer_11_crank_timeout"]

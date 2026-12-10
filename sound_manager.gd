@@ -29,7 +29,7 @@ func _ensure_players() -> void:
 	if not active_player:
 		active_player = player_a
 
-func play_music(new_stream: AudioStream, fade_duration: float = 1.0) -> void:
+func play_sound(new_stream: AudioStream, fade_duration: float = 1.0, volume: float = 0.5) -> void:
 	if not new_stream:
 		return
 
@@ -46,15 +46,17 @@ func play_music(new_stream: AudioStream, fade_duration: float = 1.0) -> void:
 		_fade_player(old_player, 0.0, fade_duration, true)
 
 	next_player.stream = new_stream
-	next_player.volume_db = linear_to_db(0.0)
+	next_player.volume_db = linear_to_db(volume)
 	next_player.play()
 	_fade_player(next_player, 1.0, fade_duration, false)
 
-func stop_music(fade_duration: float = 1.0) -> void:
+func stop_sound(fade_duration: float = 1.0) -> void:
 	_ensure_players()
 	for player in [player_a, player_b]:
 		if player.playing:
 			_fade_player(player, 0.0, fade_duration, true)
+			
+
 
 func _fade_player(player: AudioStreamPlayer, target_linear: float, duration: float, stop_on_finish: bool) -> void:
 	if active_tweens.has(player) and active_tweens[player].is_valid():
@@ -73,3 +75,6 @@ func _fade_player(player: AudioStreamPlayer, target_linear: float, duration: flo
 
 	if stop_on_finish:
 		tween.tween_callback(player.stop)
+		
+func change_volume(value :float, bus_idx :int = 0) -> void:
+	AudioServer.set_bus_volume_db(bus_idx, linear_to_db($Slider.value))

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://1ot4xia6ncd7"
-path="res://.godot/imported/redScreenIndicator.png-e1aa721f99556a1f0df8db2605bb507e.ctex"
+uid="uid://2gwtjl4co6j3"
+path="res://.godot/imported/piston.png-228dd3ec3748a30c230c6cfe73f7ed12.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Textures/HUD/redScreenIndicator.png"
-dest_files=["res://.godot/imported/redScreenIndicator.png-e1aa721f99556a1f0df8db2605bb507e.ctex"]
+source_file="res://Textures/Tiles/spritesheets/piston.png"
+dest_files=["res://.godot/imported/piston.png-228dd3ec3748a30c230c6cfe73f7ed12.ctex"]
 
 [params]
 

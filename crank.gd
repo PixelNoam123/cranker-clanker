@@ -4,17 +4,23 @@ var mouse_touch :bool=false
 var mouse_held:bool=false
 var one_crank_degree:int=360/11
 var angle :int= one_crank_degree*5
+var switch_cooldown:float
 
-
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	$".".rotation=0
+	angle = one_crank_degree
+	$".".rotation=one_crank_degree
 
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	Variables.crankLevel = angle / one_crank_degree
-	$"../../MarginContainer2/Label".text = str(angle / one_crank_degree)
+	if angle/one_crank_degree ==11:
+		if switch_cooldown <=0:
+			Variables.crankLevel = 11
+			switch_cooldown = 5
+
+	else:
+		Variables.crankLevel = angle / one_crank_degree
+	switch_cooldown -= 1 * delta
+	$"../../MarginContainer/ProgressBar".value=abs(5-switch_cooldown)
+	$"../../Label".text = str(angle / one_crank_degree)
 	if mouse_touch == true and Input.is_action_pressed("left_click"):
 		mouse_held=true
 	if mouse_held==true:
@@ -25,6 +31,7 @@ func _process(delta: float) -> void:
 		change_angle(angle + one_crank_degree)
 	if Input.is_action_just_pressed("scroll_wheel_down"):
 		change_angle(angle - one_crank_degree)
+		
 
 func _on_mouse_entered() -> void:
 	mouse_touch = true
@@ -32,7 +39,7 @@ func _on_mouse_entered() -> void:
 
 func _on_mouse_exited() -> void:
 	mouse_touch = false
-	
+
 func change_angle(target: int) -> void:
 	angle = round(target / one_crank_degree) * one_crank_degree
 	angle = (((angle % 360) + 360 - 1) % 360) + 1

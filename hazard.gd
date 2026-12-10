@@ -34,8 +34,7 @@ func _physics_process(delta: float) -> void:
 		last_slope_velocity = velocity
 		was_on_floor = true
 	else:
-		#rotation_acceleration += 
-		$".".rotation += (180 - rad_to_deg($".".rotation)) / 20 * delta
+		$".".rotation += deg_to_rad((180 - rad_to_deg($".".rotation)) / 5 * delta)
 		if was_on_floor:
 			velocity = last_slope_velocity
 			if velocity.y < -50.0:

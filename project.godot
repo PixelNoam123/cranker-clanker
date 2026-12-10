@@ -17,9 +17,9 @@ config/icon="res://icon.svg"
 
 [autoload]
 
-MusicManager="*uid://41m12yua5e8g"
 Variables="*uid://bohaq55yvfg5g"
 HazardSpawner="*uid://bogo6c5nb36te"
+SoundManager="*uid://41m12yua5e8g"
 
 [display]
 

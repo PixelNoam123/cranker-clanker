@@ -5,6 +5,7 @@
 
 [node name="SmallSpikeHazard" unique_id=502193791 instance=ExtResource("1_2ckkk")]
 collision_layer = 4
+collision_mask = 5
 
 [node name="Sprite2D" type="Sprite2D" parent="." index="0" unique_id=1593985905]
 texture = ExtResource("2_lyptp")

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://de1q6atplnm6o"]
 
-[ext_resource type="Script" uid="uid://41m12yua5e8g" path="res://music_manager.gd" id="1_bcos8"]
+[ext_resource type="Script" uid="uid://41m12yua5e8g" path="res://sound_manager.gd" id="1_bcos8"]
 [ext_resource type="Script" uid="uid://bohaq55yvfg5g" path="res://variables.gd" id="2_e2u21"]
 [ext_resource type="PackedScene" uid="uid://cism5kg1ry5q8" path="res://game.tscn" id="3_e2u21"]
 [ext_resource type="Script" uid="uid://bogo6c5nb36te" path="res://hazard_spawner.gd" id="16_aeaoo"]
@@ -89,7 +89,7 @@ func _fade_player(player: AudioStreamPlayer, target_linear: float, duration: flo
 [node name="Globals" type="Node" parent="." unique_id=312358867]
 script = SubResource("GDScript_sps8e")
 
-[node name="MusicManager" type="Node" parent="Globals" unique_id=1956842064]
+[node name="SoundManager" type="Node" parent="Globals" unique_id=1956842064]
 script = ExtResource("1_bcos8")
 
 [node name="Variables" type="Node" parent="Globals" unique_id=418293143]
