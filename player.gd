@@ -102,6 +102,9 @@ func _physics_process(delta: float) -> void:
 	$AnimatedSprite2D.scale.x = (1-min(abs(velocity.y*0.001),0.2))*direction
 	$AnimatedSprite2D.scale.y =1+min(abs(velocity.y*0.001),0.2)
 	
+	#rotate cone
+	$AnimatedSprite2D/cone.rotation=deg_to_rad(-abs(velocity.x/30)) +sin(Time.get_ticks_msec()*delta/4)/5000*abs(velocity.x)
+	
 	move_and_slide()
 	
 	current_belt_speed = 0.0
