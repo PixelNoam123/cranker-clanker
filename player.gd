@@ -53,7 +53,7 @@ func reset() -> void:
 	engine_speed = 0.0
 	current_belt_speed = 0.0
 	$AnimatedSprite2D.rotation = 0
-	
+	$"../../UI/Game/MarginContainer/VBoxContainer/Control/Crank".switch_cooldown=0
 func _ready() -> void:
 	tile_map_layer = $"../TileMapLayer"
 	reset()

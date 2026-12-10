@@ -4,11 +4,12 @@ var mouse_touch :bool=false
 var mouse_held:bool=false
 var one_crank_degree:int=360/11
 var angle :int= one_crank_degree*5
-var switch_cooldown:float
+var switch_cooldown:float = 0
 
 func _ready() -> void:
 	angle = one_crank_degree
 	$".".rotation=one_crank_degree
+	switch_cooldown = 0
 
 func _process(delta: float) -> void:
 	if angle/one_crank_degree ==11:
