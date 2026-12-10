@@ -98,6 +98,10 @@ func _physics_process(delta: float) -> void:
 	$Camera2D.zoom.x = move_toward($Camera2D.zoom.x, 1.0 - zoomFactor, delta / 10)
 	$Camera2D.zoom.y = move_toward($Camera2D.zoom.y, 1.0 - zoomFactor, delta / 10)
 
+	#strech player
+	$AnimatedSprite2D.scale.x = (1-min(abs(velocity.y*0.001),0.2))*direction
+	$AnimatedSprite2D.scale.y =1+min(abs(velocity.y*0.001),0.2)
+	
 	move_and_slide()
 	
 	current_belt_speed = 0.0
