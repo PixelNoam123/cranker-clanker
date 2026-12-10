@@ -65,6 +65,7 @@ func _physics_process(delta: float) -> void:
 	
 	if piston_velocity != Vector2.ZERO:
 		velocity += piston_velocity
+		velocity.x /= 1.05
 		piston_velocity = Vector2.ZERO
 		was_on_floor = false	
 	elif is_on_floor():
@@ -113,12 +114,17 @@ func _physics_process(delta: float) -> void:
 		if collision.get_collider() == tile_map_layer:
 			var coords := tile_map_layer.get_coords_for_body_rid(collision.get_collider_rid())
 			var tile_data := tile_map_layer.get_cell_tile_data(coords)
+			var alt := tile_map_layer.get_cell_alternative_tile(coords)
+
 			if tile_data:
-				current_belt_speed = tile_data.get_custom_data("conveyor_speed")
+				if alt & TileSetAtlasSource.TRANSFORM_FLIP_H:
+					current_belt_speed = -tile_data.get_custom_data("conveyor_speed")
+				else:
+					current_belt_speed = tile_data.get_custom_data("conveyor_speed")
 				if tile_data.get_custom_data("is_piston"):
 					var piston_fps: float = tile_data.get_custom_data("piston_speed")
 					$"../TileMapLayer".trigger_tile_animation(coords, piston_fps)
-					piston_velocity = collision.get_normal() * piston_fps * launch_boost
+					piston_velocity = collision.get_normal() * piston_fps * launch_boost/1.5
 
 
 func _on_timer_11_crank_timeout() -> void:
