@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cwkg1dv8pha3d"
-path="res://.godot/imported/title-cranker.png-a486c05badff24051f7ab8df68e03fd7.ctex"
+uid="uid://6houx6aqv1fh"
+path="res://.godot/imported/settingsbutton.png-16c21c3f11b5b4c37b2c321cffbef525.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Textures/HUD/title-cranker.png"
-dest_files=["res://.godot/imported/title-cranker.png-a486c05badff24051f7ab8df68e03fd7.ctex"]
+source_file="res://Textures/HUD/title/settingsbutton.png"
+dest_files=["res://.godot/imported/settingsbutton.png-16c21c3f11b5b4c37b2c321cffbef525.ctex"]
 
 [params]
 

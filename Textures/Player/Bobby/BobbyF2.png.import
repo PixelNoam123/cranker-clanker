@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://1jaiydcbxfkr"
-path="res://.godot/imported/BobbyF1.png-3b3210990b1da444073e3b2ecc380d88.ctex"
+uid="uid://chm44g3rurw0e"
+path="res://.godot/imported/BobbyF2.png-67b1704d69185bf09e56eb61219147a3.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Textures/Player/Globby/BobbyF1.png"
-dest_files=["res://.godot/imported/BobbyF1.png-3b3210990b1da444073e3b2ecc380d88.ctex"]
+source_file="res://Textures/Player/Bobby/BobbyF2.png"
+dest_files=["res://.godot/imported/BobbyF2.png-67b1704d69185bf09e56eb61219147a3.ctex"]
 
 [params]
 

@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://bdk7t1bbg86jk"]
 
 [ext_resource type="Script" uid="uid://b4vw3dpn0vnxb" path="res://player.gd" id="1_i3pqv"]
-[ext_resource type="Texture2D" uid="uid://1jaiydcbxfkr" path="res://Textures/Player/Globby/BobbyF1.png" id="2_hqtel"]
-[ext_resource type="Texture2D" uid="uid://chm44g3rurw0e" path="res://Textures/Player/Globby/BobbyF2.png" id="3_sweqy"]
-[ext_resource type="Texture2D" uid="uid://17eogsp82nq7" path="res://Textures/Player/Globby/Bobbyscone-0002.png" id="4_hqtel"]
+[ext_resource type="Texture2D" uid="uid://1jaiydcbxfkr" path="res://Textures/Player/Bobby/BobbyF1.png" id="2_hqtel"]
+[ext_resource type="Texture2D" uid="uid://chm44g3rurw0e" path="res://Textures/Player/Bobby/BobbyF2.png" id="3_sweqy"]
+[ext_resource type="Texture2D" uid="uid://17eogsp82nq7" path="res://Textures/Player/Bobby/Bobbyscone.png" id="4_hqtel"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_j08m5"]
 animations = [{
@@ -21,11 +21,11 @@ animations = [{
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_i3pqv"]
 radius = 39.666668
-height = 96.66667
+height = 88.66667
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_hqtel"]
 radius = 39.000004
-height = 97.33334
+height = 89.33334
 
 [node name="Player" type="CharacterBody2D" unique_id=1484143557]
 scale = Vector2(1.5, 1.5)
@@ -36,10 +36,17 @@ floor_max_angle = 1.134464
 floor_snap_length = 0.0
 script = ExtResource("1_i3pqv")
 
+[node name="TriggerBox" type="Area2D" parent="." unique_id=1200112257]
+position = Vector2(0, 32)
+
+[node name="CollisionShape2D" type="CollisionPolygon2D" parent="TriggerBox" unique_id=1115793585]
+position = Vector2(0, -32)
+polygon = PackedVector2Array(-9.666665, 48.66667, 7.6666694, 48.66667, 7.6666694, 7.9999995, 60.333336, 7.9999995, 60.333336, -4.6666675, 7.000003, -4.6666675, 7.000003, -48.666664, -9.666665, -48.666664, -9.666665, -5.3333335, -60.333332, -5.3333335, -60.333332, 7.9999995, -9.666665, 7.9999995)
+
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2108164010]
 position = Vector2(0, 32)
 sprite_frames = SubResource("SpriteFrames_j08m5")
-frame_progress = 0.052192263
+frame_progress = 0.3551238
 offset = Vector2(0, -32)
 
 [node name="cone" type="Sprite2D" parent="AnimatedSprite2D" unique_id=1453416016]
@@ -61,13 +68,7 @@ shape = SubResource("CapsuleShape2D_hqtel")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1092937727]
 
-[node name="RightWheelRaycast" type="RayCast2D" parent="." unique_id=1052342670]
-position = Vector2(18.666666, 36.666668)
-target_position = Vector2(0, 320)
-
-[node name="LeftWHeelRaycast" type="RayCast2D" parent="." unique_id=718922812]
-position = Vector2(-22, 34)
-target_position = Vector2(0, 320)
-
 [connection signal="ready" from="." to="." method="_on_ready"]
+[connection signal="body_shape_entered" from="TriggerBox" to="." method="_on_trigger_box_body_shape_entered"]
+[connection signal="body_shape_exited" from="TriggerBox" to="." method="_on_trigger_box_body_shape_exited"]
 [connection signal="body_shape_entered" from="HazardHurtBox" to="." method="_on_hazard_hurt_box_body_shape_entered"]

@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bxipal1fisg4c"
-path="res://.godot/imported/redCrankIndicator.png-32cb0506208355290e683b66c71d8512.ctex"
+path="res://.godot/imported/redCrankIndicator.png-dcb2025b062d2a985b206141bc04eca8.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Textures/HUD/redCrankIndicator.png"
-dest_files=["res://.godot/imported/redCrankIndicator.png-32cb0506208355290e683b66c71d8512.ctex"]
+source_file="res://Textures/HUD/game/redCrankIndicator.png"
+dest_files=["res://.godot/imported/redCrankIndicator.png-dcb2025b062d2a985b206141bc04eca8.ctex"]
 
 [params]
 
