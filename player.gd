@@ -4,7 +4,7 @@ extends CharacterBody2D
 var air_gravity: float = 750.0
 var uphill_gravity_scale: float = 0.25
 var downhill_gravity_scale: float = 1.2
-var launch_boost: float = 1.15
+var launch_boost: float = 1 # if we every want to return launching
 
 var engine_accel: float = 500
 var max_engine_speed: float = 1500.0
@@ -39,6 +39,7 @@ var piston_velocity: Vector2 = Vector2.ZERO
 var active_conveyors: Dictionary = {}
 
 var piston_launch_timer: float = 0.0
+var slope_dir :Vector2
 
 func _on_hazard_hurt_box_body_shape_entered(body_rid: RID, body: Node2D, body_shape_index: int, local_shape_index: int) -> void:
 	if body is TileMapLayer:
@@ -124,15 +125,18 @@ func _physics_process(delta: float) -> void:
 		floor_snap_length = 1.0
 		var floor_normal := get_floor_normal()
 		var surface_right := Vector2(floor_normal.y, -floor_normal.x)
-		var slope_dir := surface_right
+		slope_dir = surface_right
 		$".".rotation = move_toward($".".rotation, -slope_dir.y - deg_to_rad(offset_dir), delta * 4)
 		if slope_dir.x * Variables.direction < 0:
 			slope_dir = -slope_dir
-		engine_speed += engine_accel * delta * Variables.crankLevel * direction
-		engine_speed *= 0.925
-		var current_belt_speed: float = active_conveyors.values().back() if not active_conveyors.is_empty() else 0.0
-		velocity = (slope_dir * engine_speed)
-		velocity.x += current_belt_speed
+			
+		# uncomment this if want to restore moving only on floor
+		#engine_speed += engine_accel * delta * Variables.crankLevel * direction
+		#engine_speed *= 0.925
+		#var current_belt_speed: float = active_conveyors.values().back() if not active_conveyors.is_empty() else 0.0
+		#velocity = (slope_dir * engine_speed)
+		#velocity.x += current_belt_speed
+		
 		last_velocity = velocity
 		was_on_floor = true
 	else:
@@ -144,6 +148,13 @@ func _physics_process(delta: float) -> void:
 			was_on_floor = false
 		
 		velocity.y += air_gravity * delta
+	
+	# remove this if want to restore moving only on floor
+	engine_speed += engine_accel * delta * Variables.crankLevel * direction
+	engine_speed *= 0.925
+	var current_belt_speed: float = active_conveyors.values().back() if not active_conveyors.is_empty() else 0.0
+	velocity.x = engine_speed
+	velocity.x += current_belt_speed
 	
 	move_and_slide()
 	
