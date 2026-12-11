@@ -46,7 +46,7 @@ func _on_hazard_hurt_box_body_shape_entered(body_rid: RID, body: Node2D, body_sh
 		var tile_data: TileData = body.get_cell_tile_data(tile_coords)
 		if tile_data and tile_data.get_custom_data("is_dangerous"):
 			reset()
-	elif body is Hazard:
+	elif body is SpikeHazard or body is GearHazard:
 		reset()
 		
 

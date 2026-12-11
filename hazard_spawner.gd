@@ -12,12 +12,12 @@ const SCENES: Dictionary = {
 
 @export var spawn_container: Node2D
 
-func spawn(hazard_type: Type, pos: Vector2, rot_degrees: float = 0.0, initial_velocity: Vector2 = Vector2.ZERO) -> Hazard:
+func spawn(hazard_type: Type, pos: Vector2, rot_degrees: float = 0.0, initial_velocity: Vector2 = Vector2.ZERO) -> SpikeHazard:
 	var scene: PackedScene = SCENES.get(hazard_type)
 	if not scene:
 		return null
 
-	var hazard: Hazard = scene.instantiate()
+	var hazard: SpikeHazard = scene.instantiate()
 	hazard.global_position = pos
 	hazard.rotation_degrees = rot_degrees
 	hazard.velocity = initial_velocity

@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://de8t5ystkw4f2"]
+
+[ext_resource type="Script" path="res://gear_point.gd" id="1_p0fib"]
+[ext_resource type="Texture2D" uid="uid://v4rt6odjnhod" path="res://icon.svg" id="2_ht4tm"]
+
+[node name="GearPoint" type="CharacterBody2D" unique_id=1582278397]
+script = ExtResource("1_p0fib")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2057695167]
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("2_ht4tm")

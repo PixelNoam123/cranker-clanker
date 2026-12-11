@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://cubuq8eoq7dfq"]
+
+[ext_resource type="PackedScene" uid="uid://33vxjtjma4cf" path="res://hazard.tscn" id="1_y8ccp"]
+[ext_resource type="Script" uid="uid://b8tfn2yo2qlyw" path="res://gear.gd" id="2_gti5y"]
+[ext_resource type="Texture2D" uid="uid://b3qp08588jtxb" path="res://Textures/Hazard/cogwheel.png" id="2_jnell"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_j08m5"]
+radius = 19.0
+
+[node name="Gear" unique_id=502193791 instance=ExtResource("1_y8ccp")]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("2_gti5y")
+
+[node name="Sprite2D" type="Sprite2D" parent="." index="0" unique_id=1307044083]
+texture = ExtResource("2_jnell")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." index="1" unique_id=273713397]
+shape = SubResource("CircleShape2D_j08m5")

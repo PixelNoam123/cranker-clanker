@@ -1,4 +1,4 @@
-class_name Hazard
+class_name SpikeHazard
 extends CharacterBody2D
 
 var air_gravity: float = 750.0
