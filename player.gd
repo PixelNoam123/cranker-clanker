@@ -4,7 +4,7 @@ extends CharacterBody2D
 var air_gravity: float = 750.0
 var uphill_gravity_scale: float = 0.25
 var downhill_gravity_scale: float = 1.2
-var launch_boost: float = 1 # if we every want to return launching
+var launch_boost: float = 1.15
 
 var engine_accel: float = 500
 var max_engine_speed: float = 1500.0
@@ -39,7 +39,6 @@ var piston_velocity: Vector2 = Vector2.ZERO
 var active_conveyors: Dictionary = {}
 
 var piston_launch_timer: float = 0.0
-var slope_dir :Vector2
 
 func _on_hazard_hurt_box_body_shape_entered(body_rid: RID, body: Node2D, body_shape_index: int, local_shape_index: int) -> void:
 	if body is TileMapLayer:
@@ -57,6 +56,7 @@ func _on_trigger_box_body_shape_entered(body_rid: RID, body: Node2D, body_shape_
 		var tile_local_coords: Vector2 = body.map_to_local(tile_map_coords)
 		var tile_global_coords: Vector2 = body.to_global(tile_local_coords)
 		var tile_data: TileData = body.get_cell_tile_data(tile_map_coords)
+		var alt_id: int = body.get_cell_alternative_tile(tile_map_coords)
 		if tile_data:
 			if tile_data.get_custom_data("is_piston") and piston_velocity == Vector2.ZERO:
 				var piston_fps: float = tile_data.get_custom_data("piston_speed")
@@ -69,7 +69,7 @@ func _on_trigger_box_body_shape_entered(body_rid: RID, body: Node2D, body_shape_
 						piston_velocity.y -= 50
 			var belt_speed: float = tile_data.get_custom_data("conveyor_speed")
 			if belt_speed != 0.0:
-				active_conveyors[body_rid] = belt_speed
+				active_conveyors[body_rid] = -belt_speed if alt_id and TileSetAtlasSource.TRANSFORM_FLIP_H else belt_speed
 
 
 func _on_trigger_box_body_shape_exited(body_rid: RID, body: Node2D, body_shape_index: int, local_shape_index: int) -> void:
@@ -112,10 +112,13 @@ func _physics_process(delta: float) -> void:
 
 	if piston_launch_timer > 0.0:
 		piston_launch_timer -= delta
+	
+	engine_speed += engine_accel * delta * Variables.crankLevel * direction
+	engine_speed *= 0.925
 
 	if piston_velocity != Vector2.ZERO:
 		velocity += piston_velocity
-		velocity.x /= 1.2
+		velocity.x /= 1.5
 		engine_speed = velocity.x
 		piston_velocity = Vector2.ZERO
 		was_on_floor = false
@@ -125,22 +128,18 @@ func _physics_process(delta: float) -> void:
 		floor_snap_length = 1.0
 		var floor_normal := get_floor_normal()
 		var surface_right := Vector2(floor_normal.y, -floor_normal.x)
-		slope_dir = surface_right
+		var slope_dir := surface_right
 		$".".rotation = move_toward($".".rotation, -slope_dir.y - deg_to_rad(offset_dir), delta * 4)
 		if slope_dir.x * Variables.direction < 0:
 			slope_dir = -slope_dir
-			
-		# uncomment this if want to restore moving only on floor
-		#engine_speed += engine_accel * delta * Variables.crankLevel * direction
-		#engine_speed *= 0.925
-		#var current_belt_speed: float = active_conveyors.values().back() if not active_conveyors.is_empty() else 0.0
-		#velocity = (slope_dir * engine_speed)
-		#velocity.x += current_belt_speed
-		
+		var current_belt_speed: float = active_conveyors.values().back() if not active_conveyors.is_empty() else 0.0
+		velocity = (slope_dir * engine_speed)
+		velocity.x += current_belt_speed
 		last_velocity = velocity
 		was_on_floor = true
 	else:
 		$AnimatedSprite2D.rotation -= $AnimatedSprite2D.rotation * delta
+		velocity.x = engine_speed
 		if was_on_floor:
 			velocity = last_velocity
 			if velocity.y < -50.0:
@@ -148,13 +147,6 @@ func _physics_process(delta: float) -> void:
 			was_on_floor = false
 		
 		velocity.y += air_gravity * delta
-	
-	# remove this if want to restore moving only on floor
-	engine_speed += engine_accel * delta * Variables.crankLevel * direction
-	engine_speed *= 0.925
-	var current_belt_speed: float = active_conveyors.values().back() if not active_conveyors.is_empty() else 0.0
-	velocity.x = engine_speed
-	velocity.x += current_belt_speed
 	
 	move_and_slide()
 	
