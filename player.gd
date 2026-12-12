@@ -99,6 +99,7 @@ func reset() -> void:
 	active_conveyors.clear()
 	$AnimatedSprite2D.rotation = 0
 	$"../../UI/Game/MarginContainer/VBoxContainer/Control/Crank".switch_cooldown = 0
+	direction = 1
 	
 	
 func _ready() -> void:
@@ -163,6 +164,11 @@ func _physics_process(delta: float) -> void:
 	
 	#rotate cone
 	$AnimatedSprite2D/cone.rotation=deg_to_rad(-abs(velocity.x/30)) +sin(Time.get_ticks_msec()*delta/4)/5000*abs(velocity.x)
+	
+	if Input.is_action_just_pressed("reset"):
+		reset()
+	if Input.is_action_just_pressed("escape"):
+		get_tree().change_scene_to_file("res://title.tscn")
 
 
 func _on_timer_11_crank_timeout() -> void:

@@ -7,6 +7,8 @@
 [ext_resource type="Script" uid="uid://6hcronxhcgr5" path="res://start_game.gd" id="3_mom7w"]
 [ext_resource type="Texture2D" uid="uid://v8pk3drlx3rn" path="res://Textures/HUD/title/title_clanker.png" id="4_0824t"]
 [ext_resource type="Texture2D" uid="uid://6houx6aqv1fh" path="res://Textures/HUD/title/settingsbutton.png" id="5_0824t"]
+[ext_resource type="Texture2D" uid="uid://q7fudrfvuptg" path="res://Textures/HUD/sliderbutton.png" id="8_lx2ly"]
+[ext_resource type="Texture2D" uid="uid://dr2hvbtqcp4d6" path="res://Textures/HUD/sliderbar.png" id="9_jil77"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_j08m5"]
 font_size = 150
@@ -17,6 +19,22 @@ outline_color = Color(0, 0, 0, 1)
 font_size = 50
 outline_size = 10
 outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="Theme" id="Theme_0824t"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_16uvt"]
+texture = ExtResource("9_jil77")
+texture_margin_left = 1.0
+texture_margin_right = 1.0
+expand_margin_top = 10.0
+expand_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_upcoo"]
+texture = ExtResource("9_jil77")
+texture_margin_left = 1.0
+texture_margin_right = 1.0
+expand_margin_top = 10.0
+expand_margin_bottom = 10.0
 
 [node name="Title" type="Control" unique_id=1009859131]
 layout_mode = 3
@@ -81,7 +99,7 @@ texture_normal = ExtResource("3_3xoar")
 stretch_mode = 5
 script = ExtResource("3_mom7w")
 
-[node name="TextureButton" type="TextureButton" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=220827854]
+[node name="SettingsButton" type="TextureButton" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=220827854]
 custom_minimum_size = Vector2(150, 150)
 layout_mode = 2
 texture_normal = ExtResource("5_0824t")
@@ -103,18 +121,45 @@ text = "Settings"
 label_settings = SubResource("LabelSettings_j08m5")
 horizontal_alignment = 1
 
-[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/MarginContainer/VBoxContainer" unique_id=707508827]
+[node name="SFXMarginContainer" type="MarginContainer" parent="MarginContainer/MarginContainer/VBoxContainer" unique_id=707508827]
 layout_mode = 2
 theme_override_constants/margin_top = 50
 
-[node name="VolumeLabel" type="Label" parent="MarginContainer/MarginContainer/VBoxContainer/MarginContainer" unique_id=832348232]
+[node name="SFXLabel" type="Label" parent="MarginContainer/MarginContainer/VBoxContainer/SFXMarginContainer" unique_id=832348232]
 layout_mode = 2
-text = "Volume"
+text = "SFX Volume"
 label_settings = SubResource("LabelSettings_lm51o")
 horizontal_alignment = 1
 
-[node name="HSlider" type="HSlider" parent="MarginContainer/MarginContainer/VBoxContainer" unique_id=723259788]
+[node name="SFXHSlider" type="HSlider" parent="MarginContainer/MarginContainer/VBoxContainer" unique_id=723259788]
 layout_mode = 2
+size_flags_vertical = 4
+theme = SubResource("Theme_0824t")
+theme_override_icons/grabber = ExtResource("8_lx2ly")
+theme_override_icons/grabber_highlight = ExtResource("8_lx2ly")
+theme_override_icons/grabber_disabled = ExtResource("8_lx2ly")
+theme_override_icons/tick = ExtResource("9_jil77")
+theme_override_styles/slider = SubResource("StyleBoxTexture_16uvt")
+max_value = 1.0
+step = 0.01
+
+[node name="MusicMarginContainer" type="MarginContainer" parent="MarginContainer/MarginContainer/VBoxContainer" unique_id=754527394]
+layout_mode = 2
+theme_override_constants/margin_top = 50
+
+[node name="MusicLabel" type="Label" parent="MarginContainer/MarginContainer/VBoxContainer/MusicMarginContainer" unique_id=1771157244]
+layout_mode = 2
+text = "Music Volume"
+label_settings = SubResource("LabelSettings_lm51o")
+horizontal_alignment = 1
+
+[node name="MusicHSlider" type="HSlider" parent="MarginContainer/MarginContainer/VBoxContainer" unique_id=1058651769]
+layout_mode = 2
+theme_override_icons/grabber = ExtResource("8_lx2ly")
+theme_override_icons/grabber_highlight = ExtResource("8_lx2ly")
+theme_override_icons/grabber_disabled = ExtResource("8_lx2ly")
+theme_override_icons/tick = ExtResource("9_jil77")
+theme_override_styles/slider = SubResource("StyleBoxTexture_upcoo")
 max_value = 1.0
 step = 0.01
 
