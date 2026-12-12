@@ -139,14 +139,14 @@ func _physics_process(delta: float) -> void:
 		last_velocity = velocity
 		was_on_floor = true
 	else:
-		$AnimatedSprite2D.rotation -= $AnimatedSprite2D.rotation * delta
+		if $".".rotation!=0:
+			$".".rotation-=$".".rotation*delta/5
 		velocity.x = engine_speed
 		if was_on_floor:
 			velocity = last_velocity
 			if velocity.y < -50.0:
 				velocity.y *= launch_boost
 			was_on_floor = false
-		$".".rotation-=$".".rotation*delta/5
 		
 		velocity.y += air_gravity * delta
 	
@@ -164,7 +164,7 @@ func _physics_process(delta: float) -> void:
 	$AnimatedSprite2D.scale.y =1+min(abs(velocity.y*0.001),0.2)
 	
 	#rotate cone
-	$AnimatedSprite2D/cone.rotation=deg_to_rad(-abs(velocity.x/30)) +sin(Time.get_ticks_msec()*delta/4)/5000*abs(velocity.x)
+	$AnimatedSprite2D/cone.rotation=deg_to_rad(-Variables.crankLevel*2) +sin(Time.get_ticks_msec()*delta/4)/5000*abs(Variables.crankLevel*100)
 	
 	if Input.is_action_just_pressed("reset"):
 		reset()
