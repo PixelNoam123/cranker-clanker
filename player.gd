@@ -146,6 +146,7 @@ func _physics_process(delta: float) -> void:
 			if velocity.y < -50.0:
 				velocity.y *= launch_boost
 			was_on_floor = false
+		$".".rotation-=$".".rotation*delta/5
 		
 		velocity.y += air_gravity * delta
 	
