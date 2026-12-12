@@ -15,11 +15,9 @@
 [ext_resource type="PackedScene" uid="uid://cubuq8eoq7dfq" path="res://gear.tscn" id="11_e8heu"]
 [ext_resource type="PackedScene" uid="uid://33vxjtjma4cf" path="res://hazard.tscn" id="11_f1jbl"]
 [ext_resource type="PackedScene" uid="uid://de8t5ystkw4f2" path="res://gear_point.tscn" id="12_rvswv"]
-[ext_resource type="Texture2D" uid="uid://cvcuh6fft26y2" path="res://Textures/Crank/crank.png" id="12_vaj68"]
-[ext_resource type="Script" uid="uid://dlk66p66dgv0n" path="res://crank.gd" id="13_i2p71"]
-[ext_resource type="Texture2D" uid="uid://bxipal1fisg4c" path="res://Textures/HUD/game/redCrankIndicator.png" id="13_lc2xo"]
 [ext_resource type="Texture2D" uid="uid://dtfbnanjewrm0" path="res://Textures/Tiles/Floor/cornerblanktile.png" id="14_hb5m1"]
 [ext_resource type="Texture2D" uid="uid://68jvl6a61v6x" path="res://Textures/Tiles/Floor/flatdiagonalblanktile.png" id="15_x5p1p"]
+[ext_resource type="PackedScene" uid="uid://copbd7kfxo8xb" path="res://ui.tscn" id="18_rvswv"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_tda05"]
 texture = ExtResource("5_rvswv")
@@ -217,98 +215,9 @@ script = ExtResource("11_80cx4")
 [node name="Hazard" parent="World" unique_id=502193791 instance=ExtResource("11_f1jbl")]
 collision_layer = 4
 
-[node name="UI" type="CanvasLayer" parent="." unique_id=536953205]
-
-[node name="Game" type="Control" parent="UI" unique_id=317809596]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="MarginContainer" type="MarginContainer" parent="UI/Game" unique_id=1236210774]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/margin_left = 30
-theme_override_constants/margin_top = 30
-theme_override_constants/margin_right = 30
-theme_override_constants/margin_bottom = 30
-
-[node name="VBoxContainer" type="VBoxContainer" parent="UI/Game/MarginContainer" unique_id=1187657327]
-layout_mode = 2
-alignment = 2
-
-[node name="CrankLabelMarginContainer" type="MarginContainer" parent="UI/Game/MarginContainer/VBoxContainer" unique_id=566250705]
-layout_mode = 2
-
-[node name="Label" type="Label" parent="UI/Game/MarginContainer/VBoxContainer/CrankLabelMarginContainer" unique_id=1702275810]
-layout_mode = 2
-offset_transform_enabled = true
-offset_transform_visual_only = false
-theme_override_font_sizes/font_size = 45
-text = "1"
-horizontal_alignment = 1
-
-[node name="Control" type="Control" parent="UI/Game/MarginContainer/VBoxContainer" unique_id=564392435]
-custom_minimum_size = Vector2(155, 155)
-layout_mode = 2
-offset_transform_enabled = true
-
-[node name="Crank" type="TextureRect" parent="UI/Game/MarginContainer/VBoxContainer/Control" unique_id=1161802436]
-layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -77.5
-offset_right = 77.5
-offset_bottom = 155.0
-grow_horizontal = 2
-rotation = -6.2831855
-pivot_offset_ratio = Vector2(0.5, 0.5)
-size_flags_vertical = 3
-texture = ExtResource("12_vaj68")
-stretch_mode = 5
-script = ExtResource("13_i2p71")
-
-[node name="RedIndicator" type="TextureRect" parent="UI/Game/MarginContainer/VBoxContainer/Control/Crank" unique_id=1435736622]
-z_index = -1
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -77.5
-offset_top = -77.5
-offset_right = -77.5
-offset_bottom = -77.5
-grow_horizontal = 2
-grow_vertical = 2
-scale = Vector2(2, 2)
-texture = ExtResource("13_lc2xo")
-stretch_mode = 4
-
-[node name="MarginContainer" type="MarginContainer" parent="UI/Game/MarginContainer/VBoxContainer" unique_id=922107561]
-layout_mode = 2
-theme_override_constants/margin_left = 20
-theme_override_constants/margin_top = 20
-theme_override_constants/margin_right = 20
-theme_override_constants/margin_bottom = 20
-
-[node name="ProgressBar" type="ProgressBar" parent="UI/Game/MarginContainer/VBoxContainer/MarginContainer" unique_id=1515434188]
-custom_minimum_size = Vector2(250, 40)
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
-max_value = 5.0
-show_percentage = false
+[node name="UI" parent="." unique_id=104966173 instance=ExtResource("18_rvswv")]
 
 [node name="Timer11Crank" type="Timer" parent="." unique_id=1500199070]
 wait_time = 30.0
 
-[connection signal="mouse_entered" from="UI/Game/MarginContainer/VBoxContainer/Control/Crank" to="UI/Game/MarginContainer/VBoxContainer/Control/Crank" method="_on_mouse_entered"]
-[connection signal="mouse_exited" from="UI/Game/MarginContainer/VBoxContainer/Control/Crank" to="UI/Game/MarginContainer/VBoxContainer/Control/Crank" method="_on_mouse_exited"]
 [connection signal="timeout" from="Timer11Crank" to="World/Player" method="_on_timer_11_crank_timeout"]

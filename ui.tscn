@@ -1,0 +1,97 @@
+[gd_scene format=3 uid="uid://copbd7kfxo8xb"]
+
+[ext_resource type="Texture2D" uid="uid://cvcuh6fft26y2" path="res://Textures/Crank/crank.png" id="1_27fn8"]
+[ext_resource type="Script" uid="uid://dlk66p66dgv0n" path="res://crank.gd" id="2_nltto"]
+[ext_resource type="Texture2D" uid="uid://bxipal1fisg4c" path="res://Textures/HUD/game/redCrankIndicator.png" id="3_ibotj"]
+
+[node name="UI" type="CanvasLayer" unique_id=104966173]
+
+[node name="Game" type="Control" parent="." unique_id=1518254258]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="Game" unique_id=2021675972]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 30
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Game/MarginContainer" unique_id=1394632391]
+layout_mode = 2
+alignment = 2
+
+[node name="CrankLabelMarginContainer" type="MarginContainer" parent="Game/MarginContainer/VBoxContainer" unique_id=972762619]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Game/MarginContainer/VBoxContainer/CrankLabelMarginContainer" unique_id=817121304]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_visual_only = false
+theme_override_font_sizes/font_size = 45
+text = "1"
+horizontal_alignment = 1
+
+[node name="Control" type="Control" parent="Game/MarginContainer/VBoxContainer" unique_id=241706315]
+custom_minimum_size = Vector2(155, 155)
+layout_mode = 2
+offset_transform_enabled = true
+
+[node name="Crank" type="TextureRect" parent="Game/MarginContainer/VBoxContainer/Control" unique_id=381130357]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -77.5
+offset_right = 77.5
+offset_bottom = 155.0
+grow_horizontal = 2
+rotation = -6.2831855
+pivot_offset_ratio = Vector2(0.5, 0.5)
+size_flags_vertical = 3
+texture = ExtResource("1_27fn8")
+stretch_mode = 5
+script = ExtResource("2_nltto")
+
+[node name="RedIndicator" type="TextureRect" parent="Game/MarginContainer/VBoxContainer/Control/Crank" unique_id=313733347]
+z_index = -1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -77.5
+offset_top = -77.5
+offset_right = -77.5
+offset_bottom = -77.5
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(2, 2)
+texture = ExtResource("3_ibotj")
+stretch_mode = 4
+
+[node name="MarginContainer" type="MarginContainer" parent="Game/MarginContainer/VBoxContainer" unique_id=1474841150]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="ProgressBar" type="ProgressBar" parent="Game/MarginContainer/VBoxContainer/MarginContainer" unique_id=2062017932]
+custom_minimum_size = Vector2(250, 40)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+max_value = 5.0
+show_percentage = false
+
+[connection signal="mouse_entered" from="Game/MarginContainer/VBoxContainer/Control/Crank" to="Game/MarginContainer/VBoxContainer/Control/Crank" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="Game/MarginContainer/VBoxContainer/Control/Crank" to="Game/MarginContainer/VBoxContainer/Control/Crank" method="_on_mouse_exited"]
