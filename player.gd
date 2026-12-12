@@ -130,7 +130,7 @@ func _physics_process(delta: float) -> void:
 		var floor_normal := get_floor_normal()
 		var surface_right := Vector2(floor_normal.y, -floor_normal.x)
 		var slope_dir := surface_right
-		$".".rotation = move_toward($".".rotation, -slope_dir.y - deg_to_rad(offset_dir), delta * 4)
+		$".".rotation = move_toward($".".rotation, -slope_dir.y - deg_to_rad(offset_dir)*direction, delta * 4)
 		if slope_dir.x * Variables.direction < 0:
 			slope_dir = -slope_dir
 		var current_belt_speed: float = active_conveyors.values().back() if not active_conveyors.is_empty() else 0.0
