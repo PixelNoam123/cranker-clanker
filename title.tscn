@@ -6,7 +6,6 @@
 [ext_resource type="Texture2D" uid="uid://cwkg1dv8pha3d" path="res://Textures/HUD/title/title-cranker.png" id="3_7lgly"]
 [ext_resource type="Script" uid="uid://6hcronxhcgr5" path="res://start_game.gd" id="3_mom7w"]
 [ext_resource type="Texture2D" uid="uid://v8pk3drlx3rn" path="res://Textures/HUD/title/title_clanker.png" id="4_0824t"]
-[ext_resource type="Texture2D" uid="uid://6houx6aqv1fh" path="res://Textures/HUD/title/settingsbutton.png" id="5_0824t"]
 [ext_resource type="Texture2D" uid="uid://q7fudrfvuptg" path="res://Textures/HUD/sliderbutton.png" id="8_lx2ly"]
 [ext_resource type="Texture2D" uid="uid://dr2hvbtqcp4d6" path="res://Textures/HUD/sliderbar.png" id="9_jil77"]
 
@@ -98,12 +97,6 @@ layout_mode = 2
 texture_normal = ExtResource("3_3xoar")
 stretch_mode = 5
 script = ExtResource("3_mom7w")
-
-[node name="SettingsButton" type="TextureButton" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=220827854]
-custom_minimum_size = Vector2(150, 150)
-layout_mode = 2
-texture_normal = ExtResource("5_0824t")
-stretch_mode = 5
 
 [node name="MarginContainer" type="MarginContainer" parent="MarginContainer" unique_id=172620593]
 visible = false
