@@ -7,7 +7,7 @@ func _ready() -> void:
 		var button = button_scene.instantiate()
 		$VBoxContainer/HBoxContainer.add_child(button)
 		button.get_children()[0].text=str(i)
-	for i in range(6,11):
+	for i in range(6,10):
 		var button = button_scene.instantiate()
 		$VBoxContainer/HBoxContainer2.add_child(button)
 		button.get_children()[0].text=str(i)

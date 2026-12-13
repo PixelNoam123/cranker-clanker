@@ -222,5 +222,5 @@ collision_layer = 4
 wait_time = 30.0
 
 [connection signal="body_entered" from="World/TileMapLayer/flag" to="World/TileMapLayer/flag" method="_on_body_entered"]
-[connection signal="body_entered" from="World/TileMapLayer/@Area2D@48898" to="World/TileMapLayer/@Area2D@48898" method="_on_body_entered"]
+[connection signal="body_entered" from="World/TileMapLayer/@Area2D@51218" to="World/TileMapLayer/@Area2D@51218" method="_on_body_entered"]
 [connection signal="timeout" from="Timer11Crank" to="World/Player" method="_on_timer_11_crank_timeout"]

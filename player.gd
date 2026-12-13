@@ -18,7 +18,7 @@ var map_x = 0
 var map_y = 0
 
 var spawnVector = Vector2(400,300)
-
+@onready var level = get_tree().current_scene
 var tile_map_layer :TileMapLayer
 
 var engine_speed: float = 0.0
@@ -172,15 +172,30 @@ func _physics_process(delta: float) -> void:
 			if velocity.y < -50.0:
 				velocity.y *= launch_boost
 			was_on_floor = false
-		
 		velocity.y += air_gravity * scaled_delta
+	if is_on_ceiling():
+		velocity.y=0
+		piston_launch=0
 	if piston_launch!=0:
 		velocity.y=-piston_launch
 		piston_launch=0
 	var saved_velocity := velocity
 	velocity *= move_scale
+	
 	move_and_slide()
 	velocity = saved_velocity
+	
+	if level.name!="game":
+		if level.name!="level10":
+			var level_num_bad :String=str(level.name)
+			var level_num =int(level_num_bad[5])
+			$"../../UI".get_child(0).get_child(0).text="level "+str(level_num)
+		else:
+			$"../../UI".get_child(0).get_child(0).text="level 10"
+	else:
+		$"../../UI".get_child(0).get_child(0).text="level 1"
+	
+		
 	
 	animation_frame = fmod((animation_frame + (Variables.crankLevel / 10.0) * move_scale), $AnimatedSprite2D.sprite_frames.get_frame_count($AnimatedSprite2D.animation))
 	$AnimatedSprite2D.frame = floori(animation_frame)  
