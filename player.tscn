@@ -8,9 +8,6 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_h7ye3"]
 size = Vector2(78, 27.999998)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_1rt74"]
-size = Vector2(73.33333, 20)
-
 [sub_resource type="SpriteFrames" id="SpriteFrames_j08m5"]
 animations = [{
 "frames": [{
@@ -33,6 +30,9 @@ height = 88.66667
 radius = 39.000004
 height = 89.33334
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1rt74"]
+size = Vector2(73.33333, 20)
+
 [node name="Player" type="CharacterBody2D" unique_id=1484143557]
 scale = Vector2(1.5, 1.5)
 collision_layer = 2
@@ -50,10 +50,6 @@ position = Vector2(0.99999714, 0)
 shape = SubResource("RectangleShape2D_h7ye3")
 
 [node name="down_piston" type="Area2D" parent="." unique_id=2113399191]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="down_piston" unique_id=703779926]
-position = Vector2(0, -49.333336)
-shape = SubResource("RectangleShape2D_1rt74")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2108164010]
 position = Vector2(0, 32)
@@ -79,6 +75,10 @@ position = Vector2(-1.666667, -1.3333378)
 shape = SubResource("CapsuleShape2D_hqtel")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1092937727]
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=703779926]
+position = Vector2(0, -49.333336)
+shape = SubResource("RectangleShape2D_1rt74")
 
 [connection signal="ready" from="." to="." method="_on_ready"]
 [connection signal="body_shape_entered" from="TriggerBox" to="." method="_on_trigger_box_body_shape_entered"]

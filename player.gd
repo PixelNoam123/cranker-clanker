@@ -71,7 +71,7 @@ func _on_trigger_box_body_shape_entered(body_rid: RID, body: Node2D, body_shape_
 				var to_body: Vector2 = (global_position - tile_global_coords).normalized()
 				if to_body.dot(launch_normal) > 0.4:
 					body.trigger_tile_animation(tile_map_coords, piston_fps)
-				piston_launch=700
+				piston_launch=800
 			var belt_speed: float = tile_data.get_custom_data("conveyor_speed")
 			if belt_speed != 0.0:
 				active_conveyors[body_rid] = -belt_speed if alt_id and TileSetAtlasSource.TRANSFORM_FLIP_H else belt_speed
@@ -89,8 +89,7 @@ func _on_down_piston_body_shape_entered(body_rid: RID, body: Node2D, body_shape_
 				var to_body: Vector2 = (global_position - tile_global_coords).normalized()
 				if to_body.dot(launch_normal) > 0.4:
 					body.trigger_tile_animation(tile_map_coords, piston_fps)
-				piston_launch=-700.0
-
+				piston_launch=-800
 
 func _on_trigger_box_body_shape_exited(body_rid: RID, body: Node2D, body_shape_index: int, local_shape_index: int) -> void:
 	if active_conveyors.has(body_rid):
