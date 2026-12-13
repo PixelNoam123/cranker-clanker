@@ -203,7 +203,6 @@ script = ExtResource("1_215e1")
 
 [node name="Player" parent="World" unique_id=1484143557 instance=ExtResource("2_hve3p")]
 position = Vector2(400, 400)
-air_gravity = 750.0
 
 [node name="TileMapLayer" type="TileMapLayer" parent="World" unique_id=1001916813]
 scale = Vector2(3, 3)

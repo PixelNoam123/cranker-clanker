@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://c38mmbomubk0i"]
+
+[ext_resource type="Texture2D" uid="uid://rm6jo31dtovc" path="res://Square-0004.png" id="1_r04n3"]
+[ext_resource type="Texture2D" uid="uid://gjyyctcaqgm5" path="res://dark_square.png" id="2_n4tde"]
+[ext_resource type="Script" uid="uid://k5t7725p2jcl" path="res://button.gd" id="3_vxja4"]
+
+[node name="button" type="TextureButton" unique_id=1764376619]
+custom_minimum_size = Vector2(400, 400)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = ExtResource("1_r04n3")
+texture_hover = ExtResource("2_n4tde")
+stretch_mode = 0
+script = ExtResource("3_vxja4")
+
+[node name="Label" type="Label" parent="." unique_id=658681993]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 100
+
+[connection signal="pressed" from="." to="." method="_on_pressed"]

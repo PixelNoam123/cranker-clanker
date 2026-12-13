@@ -36,7 +36,7 @@ func _process(delta: float) -> void:
 			continue
 			
 		var data: Dictionary = active_cells[cell]
-		data["elapsed"] += delta
+		data["elapsed"] += delta * Variables.move_speed
 		var target_step := int(data["elapsed"] * data["fps"])
 		
 		if target_step > data["current_step"]:
@@ -49,18 +49,3 @@ func _process(delta: float) -> void:
 				
 	for cell in completed:
 		active_cells.erase(cell)
-		
-func save_layer(layer: TileMapLayer, path: String) -> void:
-	var file := FileAccess.open(path, FileAccess.WRITE)
-	if file:
-		file.store_var(layer.tile_map_data)
-
-func load_layer(layer: TileMapLayer, path: String) -> void:
-	if not FileAccess.file_exists(path):
-		return
-	var file := FileAccess.open(path, FileAccess.READ)
-	if file:
-		var data = file.get_var()
-		if data is PackedByteArray:
-			layer.tile_map_data = data
-			layer.update_internals()
