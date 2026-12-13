@@ -43,6 +43,8 @@ var _cone_phase: float = 0.0
 
 var targetMoveSpeed :float = 1.0
 
+
+
 func _on_hazard_hurt_box_body_shape_entered(body_rid: RID, body: Node2D, body_shape_index: int, local_shape_index: int) -> void:
 	if body is TileMapLayer:
 		var tile_coords: Vector2i = body.get_coords_for_body_rid(body_rid)
@@ -183,8 +185,9 @@ func _physics_process(delta: float) -> void:
 		
 	if get_tree().current_scene.scene_file_path == "res://game.tscn":
 		$"../../UI/Game/Instructions".visible = true
+		Variables.can_crank11 = false
 		if position.x < 1500:
-			$"../../UI/Game/Instructions".text = "Lets start! Set your crank level to 7 to move fast."
+			$"../../UI/Game/Instructions".text = "Lets start! Set your crank level to 7 to move fast. \n to crank it up, simply drag the edge of the knob"
 			if Variables.crankLevel != 7:
 				targetMoveSpeed = 0
 			else:
@@ -220,6 +223,7 @@ func _physics_process(delta: float) -> void:
 			else:
 				targetMoveSpeed = 1
 		elif position.x > 6660 and position.x < 7000 and position.y < 1000:
+			Variables.can_crank11 = true
 			$"../../UI/Game/Instructions".text = "Set crank to 11 to switch direction and then \n switch to 1 to slow down!"
 			if direction != -1 or Variables.crankLevel != 1:
 				targetMoveSpeed = 0
@@ -237,6 +241,7 @@ func _physics_process(delta: float) -> void:
 
 		Variables.move_speed += ((targetMoveSpeed - Variables.move_speed) * 5) * delta
 	else:
+		Variables.can_crank11 = true
 		Variables.move_speed = 1
 		$"../../UI/Game/Instructions".visible = false
 		
