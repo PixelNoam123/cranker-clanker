@@ -196,14 +196,13 @@ sources/2 = SubResource("TileSetAtlasSource_qhcbd")
 sources/6 = SubResource("TileSetAtlasSource_f1jbl")
 sources/7 = SubResource("TileSetAtlasSource_vaj68")
 
-[node name="Game" type="Node" unique_id=2060062462]
+[node name="level10" type="Node" unique_id=2060062462]
 
 [node name="World" type="Node2D" parent="." unique_id=1398715567]
 script = ExtResource("1_4kf7b")
 
 [node name="Player" parent="World" unique_id=1484143557 instance=ExtResource("2_yec1j")]
 position = Vector2(400, 400)
-air_gravity = 750.0
 
 [node name="TileMapLayer" type="TileMapLayer" parent="World" unique_id=1001916813]
 scale = Vector2(3, 3)

@@ -5,6 +5,12 @@
 [ext_resource type="Texture2D" uid="uid://chm44g3rurw0e" path="res://Textures/Player/Bobby/BobbyF2.png" id="3_sweqy"]
 [ext_resource type="Texture2D" uid="uid://17eogsp82nq7" path="res://Textures/Player/Bobby/Bobbyscone.png" id="4_hqtel"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h7ye3"]
+size = Vector2(78, 27.999998)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1rt74"]
+size = Vector2(73.33333, 20)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_j08m5"]
 animations = [{
 "frames": [{
@@ -39,9 +45,15 @@ script = ExtResource("1_i3pqv")
 [node name="TriggerBox" type="Area2D" parent="." unique_id=1200112257]
 position = Vector2(0, 32)
 
-[node name="CollisionShape2D" type="CollisionPolygon2D" parent="TriggerBox" unique_id=1115793585]
-position = Vector2(0, -32)
-polygon = PackedVector2Array(-9.666665, 48.66667, 7.6666694, 48.66667, 7.6666694, 7.9999995, 60.333336, 7.9999995, 60.333336, -4.6666675, 7.000003, -4.6666675, 7.000003, -48.666664, -9.666665, -48.666664, -9.666665, -5.3333335, -60.333332, -5.3333335, -60.333332, 7.9999995, -9.666665, 7.9999995)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TriggerBox" unique_id=397356827]
+position = Vector2(0.99999714, 0)
+shape = SubResource("RectangleShape2D_h7ye3")
+
+[node name="down_piston" type="Area2D" parent="." unique_id=2113399191]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="down_piston" unique_id=703779926]
+position = Vector2(0, -49.333336)
+shape = SubResource("RectangleShape2D_1rt74")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2108164010]
 position = Vector2(0, 32)
@@ -71,4 +83,5 @@ shape = SubResource("CapsuleShape2D_hqtel")
 [connection signal="ready" from="." to="." method="_on_ready"]
 [connection signal="body_shape_entered" from="TriggerBox" to="." method="_on_trigger_box_body_shape_entered"]
 [connection signal="body_shape_exited" from="TriggerBox" to="." method="_on_trigger_box_body_shape_exited"]
+[connection signal="body_shape_entered" from="down_piston" to="." method="_on_down_piston_body_shape_entered"]
 [connection signal="body_shape_entered" from="HazardHurtBox" to="." method="_on_hazard_hurt_box_body_shape_entered"]

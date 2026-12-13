@@ -43,6 +43,8 @@ var _cone_phase: float = 0.0
 
 var targetMoveSpeed :float = 1.0
 
+var piston_launch:float=0
+
 
 
 func _on_hazard_hurt_box_body_shape_entered(body_rid: RID, body: Node2D, body_shape_index: int, local_shape_index: int) -> void:
@@ -50,9 +52,9 @@ func _on_hazard_hurt_box_body_shape_entered(body_rid: RID, body: Node2D, body_sh
 		var tile_coords: Vector2i = body.get_coords_for_body_rid(body_rid)
 		var tile_data: TileData = body.get_cell_tile_data(tile_coords)
 		if tile_data and tile_data.get_custom_data("is_dangerous"):
-			reset()
+			get_tree().reload_current_scene()
 	elif body is SpikeHazard or body is GearHazard:
-		reset()
+		get_tree().reload_current_scene()
 		
 
 func _on_trigger_box_body_shape_entered(body_rid: RID, body: Node2D, body_shape_index: int, local_shape_index: int) -> void:
@@ -63,18 +65,31 @@ func _on_trigger_box_body_shape_entered(body_rid: RID, body: Node2D, body_shape_
 		var tile_data: TileData = body.get_cell_tile_data(tile_map_coords)
 		var alt_id: int = body.get_cell_alternative_tile(tile_map_coords)
 		if tile_data:
-			if tile_data.get_custom_data("is_piston") and piston_velocity == Vector2.ZERO:
+			if tile_data.get_custom_data("is_piston"):
 				var piston_fps: float = tile_data.get_custom_data("piston_speed")
 				var launch_normal: Vector2 = get_tile_facing_direction(body, tile_map_coords)
 				var to_body: Vector2 = (global_position - tile_global_coords).normalized()
 				if to_body.dot(launch_normal) > 0.4:
 					body.trigger_tile_animation(tile_map_coords, piston_fps)
-					piston_velocity = launch_normal * piston_fps * launch_boost * 8.0
-					if is_zero_approx(launch_normal.y):
-						piston_velocity.y -= 50
+				piston_launch=700
 			var belt_speed: float = tile_data.get_custom_data("conveyor_speed")
 			if belt_speed != 0.0:
 				active_conveyors[body_rid] = -belt_speed if alt_id and TileSetAtlasSource.TRANSFORM_FLIP_H else belt_speed
+func _on_down_piston_body_shape_entered(body_rid: RID, body: Node2D, body_shape_index: int, local_shape_index: int) -> void:
+	if body is TileMapLayer:
+		var tile_map_coords: Vector2i = body.get_coords_for_body_rid(body_rid)
+		var tile_local_coords: Vector2 = body.map_to_local(tile_map_coords)
+		var tile_global_coords: Vector2 = body.to_global(tile_local_coords)
+		var tile_data: TileData = body.get_cell_tile_data(tile_map_coords)
+		var alt_id: int = body.get_cell_alternative_tile(tile_map_coords)
+		if tile_data:
+			if tile_data.get_custom_data("is_piston"):
+				var piston_fps: float = tile_data.get_custom_data("piston_speed")
+				var launch_normal: Vector2 = get_tile_facing_direction(body, tile_map_coords)
+				var to_body: Vector2 = (global_position - tile_global_coords).normalized()
+				if to_body.dot(launch_normal) > 0.4:
+					body.trigger_tile_animation(tile_map_coords, piston_fps)
+				piston_launch=-700.0
 
 
 func _on_trigger_box_body_shape_exited(body_rid: RID, body: Node2D, body_shape_index: int, local_shape_index: int) -> void:
@@ -105,7 +120,7 @@ func reset() -> void:
 	$AnimatedSprite2D.rotation = 0
 	$"../../UI/Game/MarginContainer/VBoxContainer/Control/Crank".switch_cooldown = 0
 	direction = 1
-	
+
 	
 func _ready() -> void:
 	tile_map_layer = $"../TileMapLayer"
@@ -144,6 +159,9 @@ func _physics_process(delta: float) -> void:
 		var current_belt_speed: float = active_conveyors.values().back() if not active_conveyors.is_empty() else 0.0
 		velocity = (slope_dir * engine_speed)
 		velocity.x += current_belt_speed
+		if piston_launch!=0:
+			velocity.y=-piston_launch
+			piston_launch=0
 		last_velocity = velocity
 		was_on_floor = true
 	else:
@@ -157,7 +175,9 @@ func _physics_process(delta: float) -> void:
 			was_on_floor = false
 		
 		velocity.y += air_gravity * scaled_delta
-	
+	if piston_launch!=0:
+		velocity.y=-piston_launch
+		piston_launch=0
 	var saved_velocity := velocity
 	velocity *= move_scale
 	move_and_slide()
@@ -179,7 +199,7 @@ func _physics_process(delta: float) -> void:
 	$AnimatedSprite2D/cone.rotation=deg_to_rad(-Variables.crankLevel*2) +sin(_cone_phase)/5000*abs(Variables.crankLevel*100)
 	
 	if Input.is_action_just_pressed("reset"):
-		reset()
+		get_tree().reload_current_scene()
 	if Input.is_action_just_pressed("escape"):
 		get_tree().change_scene_to_file("res://title.tscn")
 		

@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://b3qp08588jtxb" path="res://Textures/Hazard/cogwheel.png" id="2_jnell"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_j08m5"]
-radius = 19.0
+radius = 14.0
 
 [node name="Gear" unique_id=502193791 instance=ExtResource("1_y8ccp")]
 collision_layer = 4
