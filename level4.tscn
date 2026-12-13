@@ -1,6 +1,5 @@
 [gd_scene format=4 uid="uid://dmdsb7ejwwonj"]
 
-[ext_resource type="Script" uid="uid://chi7wqvlsl56n" path="res://world.gd" id="1_13mid"]
 [ext_resource type="PackedScene" uid="uid://bdk7t1bbg86jk" path="res://player.tscn" id="2_0buyf"]
 [ext_resource type="Texture2D" uid="uid://dgqxtcy8c3v6n" path="res://Textures/Tiles/Floor/floortile.png" id="3_d0b6t"]
 [ext_resource type="PackedScene" uid="uid://chnofulvkav85" path="res://spike_hazard.tscn" id="4_x8n7k"]
@@ -199,11 +198,9 @@ sources/7 = SubResource("TileSetAtlasSource_vaj68")
 [node name="Game" type="Node" unique_id=2060062462]
 
 [node name="World" type="Node2D" parent="." unique_id=1398715567]
-script = ExtResource("1_13mid")
 
 [node name="Player" parent="World" unique_id=1484143557 instance=ExtResource("2_0buyf")]
 position = Vector2(400, 400)
-air_gravity = 750.0
 
 [node name="TileMapLayer" type="TileMapLayer" parent="World" unique_id=1001916813]
 scale = Vector2(3, 3)

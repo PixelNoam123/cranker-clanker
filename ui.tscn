@@ -14,6 +14,18 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
+[node name="Instructions" type="Label" parent="Game" unique_id=58828537]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -930.0
+offset_right = 930.0
+offset_bottom = 103.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 75
+horizontal_alignment = 1
+
 [node name="MarginContainer" type="MarginContainer" parent="Game" unique_id=2021675972]
 layout_mode = 1
 anchors_preset = 15

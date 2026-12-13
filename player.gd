@@ -1,6 +1,5 @@
 extends CharacterBody2D
 
-@export
 var air_gravity: float = 750.0
 var uphill_gravity_scale: float = 0.25
 var downhill_gravity_scale: float = 1.2
@@ -39,6 +38,10 @@ var piston_velocity: Vector2 = Vector2.ZERO
 var active_conveyors: Dictionary = {}
 
 var piston_launch_timer: float = 0.0
+
+var _cone_phase: float = 0.0
+
+var targetMoveSpeed :float = 1.0
 
 func _on_hazard_hurt_box_body_shape_entered(body_rid: RID, body: Node2D, body_shape_index: int, local_shape_index: int) -> void:
 	if body is TileMapLayer:
@@ -107,15 +110,18 @@ func _ready() -> void:
 	reset()
 
 func _physics_process(delta: float) -> void:
+	var move_scale: float = Variables.move_speed
+	var scaled_delta: float = delta * move_scale
+
 	if Variables.crankLevel == 11:
 		direction *= -1
 		Variables.crankLevel = 10
 
 	if piston_launch_timer > 0.0:
-		piston_launch_timer -= delta
+		piston_launch_timer -= scaled_delta
 	
-	engine_speed += engine_accel * delta * Variables.crankLevel * direction
-	engine_speed *= 0.925
+	engine_speed += engine_accel * scaled_delta * Variables.crankLevel * direction
+	engine_speed *= pow(0.925, move_scale)
 
 	if piston_velocity != Vector2.ZERO:
 		velocity += piston_velocity
@@ -130,7 +136,7 @@ func _physics_process(delta: float) -> void:
 		var floor_normal := get_floor_normal()
 		var surface_right := Vector2(floor_normal.y, -floor_normal.x)
 		var slope_dir := surface_right
-		$".".rotation = move_toward($".".rotation, -slope_dir.y - deg_to_rad(offset_dir)*direction, delta * 4)
+		$".".rotation = move_toward($".".rotation, -slope_dir.y - deg_to_rad(offset_dir)*direction, scaled_delta * 4)
 		if slope_dir.x * Variables.direction < 0:
 			slope_dir = -slope_dir
 		var current_belt_speed: float = active_conveyors.values().back() if not active_conveyors.is_empty() else 0.0
@@ -140,7 +146,7 @@ func _physics_process(delta: float) -> void:
 		was_on_floor = true
 	else:
 		if $".".rotation!=0:
-			$".".rotation-=$".".rotation*delta/5
+			$".".rotation-=$".".rotation*scaled_delta/5
 		velocity.x = engine_speed
 		if was_on_floor:
 			velocity = last_velocity
@@ -148,11 +154,14 @@ func _physics_process(delta: float) -> void:
 				velocity.y *= launch_boost
 			was_on_floor = false
 		
-		velocity.y += air_gravity * delta
+		velocity.y += air_gravity * scaled_delta
 	
+	var saved_velocity := velocity
+	velocity *= move_scale
 	move_and_slide()
+	velocity = saved_velocity
 	
-	animation_frame = fmod((animation_frame + Variables.crankLevel / 10.0), $AnimatedSprite2D.sprite_frames.get_frame_count($AnimatedSprite2D.animation))
+	animation_frame = fmod((animation_frame + (Variables.crankLevel / 10.0) * move_scale), $AnimatedSprite2D.sprite_frames.get_frame_count($AnimatedSprite2D.animation))
 	$AnimatedSprite2D.frame = floori(animation_frame)  
 	
 	var zoomFactor = pow(velocity.length(), 0.5) / 100.0
@@ -164,12 +173,73 @@ func _physics_process(delta: float) -> void:
 	$AnimatedSprite2D.scale.y =1+min(abs(velocity.y*0.001),0.2)
 	
 	#rotate cone
-	$AnimatedSprite2D/cone.rotation=deg_to_rad(-Variables.crankLevel*2) +sin(Time.get_ticks_msec()*delta/4)/5000*abs(Variables.crankLevel*100)
+	_cone_phase += scaled_delta * 2.5
+	$AnimatedSprite2D/cone.rotation=deg_to_rad(-Variables.crankLevel*2) +sin(_cone_phase)/5000*abs(Variables.crankLevel*100)
 	
 	if Input.is_action_just_pressed("reset"):
 		reset()
 	if Input.is_action_just_pressed("escape"):
 		get_tree().change_scene_to_file("res://title.tscn")
+		
+	if get_tree().current_scene.scene_file_path == "res://game.tscn":
+		$"../../UI/Game/Instructions".visible = true
+		if position.x < 1500:
+			$"../../UI/Game/Instructions".text = "Lets start! Set your crank level to 7 to move fast."
+			if Variables.crankLevel != 7:
+				targetMoveSpeed = 0
+			else:
+				targetMoveSpeed = 1
+		elif position.x > 1500 and position.x < 3750:
+			$"../../UI/Game/Instructions".text = "Set your crank level to 9 to jump over the spikes!"
+			if Variables.crankLevel != 9:
+				targetMoveSpeed = 0
+			else:
+				targetMoveSpeed = 1
+		elif position.x > 3750 and position.x < 4500:
+			$"../../UI/Game/Instructions".text = "Set your crank level to 6 to slow down a bit.\n And skip between the gear!"
+			if Variables.crankLevel != 6:
+				targetMoveSpeed = 0
+			else:
+				targetMoveSpeed = 1
+		elif position.x > 4500 and position.x < 5000:
+			$"../../UI/Game/Instructions".text = "Slow down to 2. \n So you dont accidentally overshoot the piston!"
+			if Variables.crankLevel != 2:
+				targetMoveSpeed = 0
+			else:
+				targetMoveSpeed = 1
+		elif position.x > 5000 and position.x < 5900:
+			$"../../UI/Game/Instructions".text = "Speed up just to 6, \n so you get over the gears and wont overspeed"
+			if Variables.crankLevel != 6:
+				targetMoveSpeed = 0
+			else:
+				targetMoveSpeed = 1
+		elif position.x > 5900 and position.x < 6660 and position.y < 1000:
+			$"../../UI/Game/Instructions".text = "Speed up to 8! \n to trip over the edge and jump across the spikes!"
+			if Variables.crankLevel != 8:
+				targetMoveSpeed = 0
+			else:
+				targetMoveSpeed = 1
+		elif position.x > 6660 and position.x < 7000 and position.y < 1000:
+			$"../../UI/Game/Instructions".text = "Set crank to 11 to switch direction and then \n switch to 1 to slow down!"
+			if direction != -1 or Variables.crankLevel != 1:
+				targetMoveSpeed = 0
+			else:
+				targetMoveSpeed = 1
+		elif position.x > 6000 and position.x < 7000 and position.y > 1000:
+			$"../../UI/Game/Instructions".text = "Set crank to 7 to speed back up."
+			if Variables.crankLevel != 7:
+				targetMoveSpeed = 0
+			else:
+				targetMoveSpeed = 1
+		else:
+			$"../../UI/Game/Instructions".text = ""
+			targetMoveSpeed = 1
+
+		Variables.move_speed += ((targetMoveSpeed - Variables.move_speed) * 5) * delta
+	else:
+		Variables.move_speed = 1
+		$"../../UI/Game/Instructions".visible = false
+		
 
 
 func _on_timer_11_crank_timeout() -> void:
