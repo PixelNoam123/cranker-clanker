@@ -16,6 +16,14 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	mouse_angle = fposmod(rad_to_deg(get_parent().get_global_rect().get_center().angle_to_point(get_global_mouse_position())) + 90, 360.0)
+	if mouse_touch == true and Input.is_action_pressed("left_click"):
+		mouse_held=true
+	if mouse_held==true:
+		change_angle(mouse_angle)
+	if Input.is_action_just_released("left_click"):
+		mouse_held=false
+		rotation_degrees = angle
+	
 	if roundi(angle/one_crank_degree) ==11:
 		if switch_cooldown <=0:
 			Variables.crankLevel = 11
@@ -26,17 +34,6 @@ func _process(delta: float) -> void:
 	switch_cooldown -= 1 * delta
 	$"../../MarginContainer/ProgressBar".value=abs(5-switch_cooldown)
 	$"../../CrankLabelMarginContainer/Label".text = str(roundi(angle / one_crank_degree))
-	if mouse_touch == true and Input.is_action_pressed("left_click"):
-		mouse_held=true
-	if mouse_held==true:
-		change_angle(mouse_angle)
-	if Input.is_action_just_released("left_click"):
-		mouse_held=false
-		rotation_degrees = angle
-	if Input.is_action_just_pressed("scroll_wheel_up"):
-		change_angle(angle + one_crank_degree)
-	if Input.is_action_just_pressed("scroll_wheel_down"):
-		change_angle(angle - one_crank_degree)
 		
 
 func _on_mouse_entered() -> void:
@@ -52,6 +49,9 @@ func change_angle(target: float) -> void:
 	if is_zero_approx(angle):
 		angle = 360.0
 	var pull_offset: float = rad_to_deg(angle_difference(deg_to_rad(angle), deg_to_rad(target)))
-	rotation_degrees = angle + (pull_offset * 0.2)
 	var top_proximity: float = abs(target - 180.0) / 180.0
 	$RedIndicator.self_modulate.a = ease(top_proximity, 6.0)
+	if angle / one_crank_degree == 11 and Variables.can_crank11 == false:
+		angle = 10 * one_crank_degree
+	rotation_degrees = angle + (pull_offset * 0.2)
+	
