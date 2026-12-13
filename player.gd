@@ -3,7 +3,7 @@ extends CharacterBody2D
 var air_gravity: float = 750.0
 var uphill_gravity_scale: float = 0.25
 var downhill_gravity_scale: float = 1.2
-var launch_boost: float = 1.15
+var launch_boost: float = 1.3
 
 var engine_accel: float = 500
 var max_engine_speed: float = 1500.0
@@ -202,8 +202,8 @@ func _physics_process(delta: float) -> void:
 			else:
 				targetMoveSpeed = 1
 		elif position.x > 4500 and position.x < 5000:
-			$"../../UI/Game/Instructions".text = "Slow down to 2. \n So you dont accidentally overshoot the piston!"
-			if Variables.crankLevel != 2:
+			$"../../UI/Game/Instructions".text = "Slow down to 3. \n So you dont accidentally overshoot the piston!"
+			if Variables.crankLevel != 3:
 				targetMoveSpeed = 0
 			else:
 				targetMoveSpeed = 1
@@ -213,7 +213,7 @@ func _physics_process(delta: float) -> void:
 				targetMoveSpeed = 0
 			else:
 				targetMoveSpeed = 1
-		elif position.x > 5900 and position.x < 6660 and position.y < 1000:
+		elif position.x > 5900 and position.x < 6660 and position.y < 200:
 			$"../../UI/Game/Instructions".text = "Speed up to 8! \n to trip over the edge and jump across the spikes!"
 			if Variables.crankLevel != 8:
 				targetMoveSpeed = 0
@@ -225,7 +225,7 @@ func _physics_process(delta: float) -> void:
 				targetMoveSpeed = 0
 			else:
 				targetMoveSpeed = 1
-		elif position.x > 6000 and position.x < 7000 and position.y > 1000:
+		elif position.x > 5900 and position.x < 7000 and position.y > 200:
 			$"../../UI/Game/Instructions".text = "Set crank to 7 to speed back up."
 			if Variables.crankLevel != 7:
 				targetMoveSpeed = 0
